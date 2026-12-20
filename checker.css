@@ -1,0 +1,84 @@
+/* Work permit eligibility checker – page styles (uses variables from style.css) */
+[hidden]{display:none !important}
+.ck-quota{border:1px solid var(--gold-light);padding:22px 24px;display:grid;gap:6px;max-width:360px;margin-top:28px}
+.ck-quota .num{font:600 40px/1 var(--f-display);letter-spacing:.04em;color:var(--on-brand)}
+.ck-quota p{margin:0;font-size:15px;line-height:1.55;color:var(--on-brand)}
+.ck-layout{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.ck-form{flex:999 1 560px;min-width:0;background:var(--surface);border:1px solid var(--line);padding:32px;display:grid;gap:28px}
+.ck-side{flex:1 1 320px;min-width:0;display:grid;gap:20px}
+.ck-prog{display:grid;gap:10px}
+.ck-prog-top{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.ck-bar{height:4px;background:var(--line)}
+.ck-bar span{display:block;height:4px;width:0;background:var(--green)}
+.ck-q{border:0;margin:0;padding:0;min-width:0}
+.ck-q legend{padding:0;margin-bottom:12px;font-size:17px;font-weight:500;line-height:1.5}
+.ck-opts{display:flex;flex-wrap:wrap;gap:8px}
+.ck-opt{position:relative}
+.ck-opt input{position:absolute;opacity:0;width:1px;height:1px}
+.ck-opt span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;box-sizing:border-box;border:1px solid #B9C2BC;border-radius:2px;background:var(--surface);font-size:15px;line-height:1.35;cursor:pointer}
+.ck-opt input:checked+span{background:var(--green);border-color:var(--green);color:var(--on-brand);font-weight:500}
+.ck-opt input:focus-visible+span{outline:2px solid var(--gold);outline-offset:3px}
+.ck-opt span:hover{border-color:var(--green)}
+.ck-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:20px}
+.ck-foot p{margin:0;font-size:13px;line-height:1.5;color:var(--muted);flex:1 1 240px}
+.ck-result{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--line);padding:24px;display:grid;gap:12px}
+.ck-result h2{font-size:22px;line-height:1.25}
+.ck-result p,.ck-result li{margin:0;font-size:16px;line-height:1.55}
+.ck-result ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.ck-result .route{padding-top:12px;border-top:1px solid var(--line);font-size:15px}
+.ck-result[data-tone="ok"]{background:#E8F2EC;border-color:var(--green)}
+.ck-result[data-tone="ok"] h2{color:var(--green)}
+.ck-result[data-tone="warn"]{background:#FBF5E6;border-color:var(--gold)}
+.ck-result[data-tone="warn"] h2{color:var(--gold-text)}
+.ck-result[data-tone="bad"]{background:#FBECEA;border-color:#9B2C1F}
+.ck-result[data-tone="bad"] h2{color:#9B2C1F}
+.ck-box{background:var(--surface);border:1px solid var(--line);padding:24px;display:grid;gap:12px}
+.ck-box h3{font-size:19px}
+.ck-box ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px;line-height:1.5}
+.ck-fees{background:var(--green);color:var(--on-brand);padding:24px;display:grid;gap:12px}
+.ck-fees p{margin:0;font-size:16px;line-height:1.55}
+.ck-disclaimer{font-size:14px;line-height:1.6;color:var(--muted);max-width:900px;margin:32px 0 0}
+
+/* popup */
+.ck-overlay{position:fixed;inset:0;z-index:100;background:rgba(0,52,31,.84);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+.ck-overlay[hidden]{display:none}
+.ck-fw{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ck-fw i{position:absolute;border-radius:50%;opacity:0;animation:ckBurst 1.5s cubic-bezier(.1,.7,.3,1) both}
+.ck-dialog{position:relative;width:100%;max-width:480px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);background:var(--surface);display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:ckPop .45s ease-out both}
+.ck-dhead{flex:none;background:var(--green-deep)}
+.ck-timer{height:4px}
+.ck-timer span{display:block;height:4px;background:var(--gold-light);transform-origin:left center;transform:scaleX(0)}
+.ck-timer.run span{animation:ckTimer 12s linear both}
+.ck-drow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 6px 4px 16px}
+.ck-drow .eyebrow{color:var(--gold-light)}
+.ck-close{min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;background:transparent;color:var(--on-brand);border:0;cursor:pointer;font:500 15px var(--f-sans)}
+.ck-close svg{width:18px;height:18px}
+.ck-dbody{overflow-y:auto;padding:20px 24px 24px;display:grid;justify-items:center;gap:12px;text-align:center}
+.ck-dbody h2{font-size:26px}
+.ck-dbody .ck-sub{margin:0;font-size:13px;letter-spacing:.2em;font-weight:500;text-transform:uppercase;color:var(--muted)}
+.ck-dbody p{margin:0}
+.ck-dbody .route{background:var(--paper);padding:12px 14px;text-align:left;justify-self:stretch;font-size:15px;line-height:1.5}
+.ck-dbody ul{margin:0;padding-left:20px;text-align:left;justify-self:stretch;font-size:15px;line-height:1.5;display:grid;gap:6px}
+.ck-small{font-size:13px;line-height:1.5;color:var(--muted)}
+.ck-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;justify-self:stretch}
+.ck-btns .btn{min-height:44px}
+.petal{transform-box:fill-box;transform-origin:50% 100%;animation:ckBloom .8s cubic-bezier(.2,.8,.3,1.25) both}
+.spark{transform-box:fill-box;transform-origin:50% 50%;animation:ckSpark .9s ease-out both}
+.ck-cf{justify-self:stretch;text-align:left;border-top:1px solid var(--line);padding-top:16px;display:grid;gap:14px}
+.ck-cf label.f{display:grid;gap:6px;font-size:14px;font-weight:500}
+.ck-cf input[type=text],.ck-cf input[type=tel]{min-height:44px;padding:0 12px;border:1px solid var(--muted);border-radius:2px;font:400 16px var(--f-sans);color:var(--ink);background:var(--surface)}
+.ck-cf .cb{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;cursor:pointer}
+.ck-cf .cb input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--green)}
+.ck-err{font-size:13px;color:#9B2C1F}
+.ck-err:empty{display:none}
+.ck-sent{justify-self:stretch;background:#E8F2EC;border:1px solid var(--green);padding:16px;text-align:left;display:grid;gap:6px;font-size:14px;line-height:1.5}
+.ck-sent strong{color:var(--green);font-size:16px}
+.ck-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+@keyframes ckBurst{0%{opacity:0;transform:translate(0,0) scale(.3)}8%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
+@keyframes ckBloom{from{transform:scale(0) rotate(-30deg);opacity:0}}
+@keyframes ckSpark{from{transform:scale(0);opacity:0}}
+@keyframes ckPop{from{transform:translateY(24px) scale(.92);opacity:0}}
+@keyframes ckTimer{from{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.ck-fw i,.ck-dialog,.petal,.spark,.ck-timer.run span{animation:none}}
+@media (max-width:600px){.ck-form{padding:22px 18px}.ck-dbody{padding:16px 18px 20px}}
